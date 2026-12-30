@@ -79,9 +79,9 @@ struct GalleryView: View {
                 .foregroundStyle(selected ? .primary : .secondary)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
-                .background(selected ? .background : .clear)
+                .background(selected ? Color(nsColor: .controlBackgroundColor) : Color.clear)
                 .clipShape(RoundedRectangle(cornerRadius: 5))
-                .shadow(color: selected ? .black.opacity(0.06) : .clear, radius: 1, y: 1)
+                .shadow(color: selected ? Color.black.opacity(0.06) : Color.clear, radius: 1, y: 1)
         }
         .buttonStyle(.plain)
     }

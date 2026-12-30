@@ -6,8 +6,7 @@ final class WallpaperWindow: NSWindow {
             contentRect: screen.frame,
             styleMask: .borderless,
             backing: .buffered,
-            defer: false,
-            screen: screen
+            defer: false
         )
 
         let desktopIconLevel = Int(CGWindowLevelForKey(.desktopIconWindow))
