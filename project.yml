@@ -24,17 +24,16 @@ targets:
         buildPhase: sources
     resources:
       - path: Resources
-      - path: WallLive/Renderers/Shaders.metal
-        buildPhase: sources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.walllive.app
         PRODUCT_NAME: WallLive
         INFOPLIST_FILE: Resources/Info.plist
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: Resources/WallLive.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         MTL_ENABLE_DEBUG_INFO: NO
         ARCHS: arm64
         CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
         LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"

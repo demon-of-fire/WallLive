@@ -66,7 +66,7 @@ struct MenuBarView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("WallLive")
                         .font(.system(size: 14, weight: .bold, design: .rounded))
-                    Text("Pick something from the gallery")
+                    Text("nothing playing rn")
                         .font(.system(size: 11))
                         .foregroundStyle(.tertiary)
                 }
@@ -78,13 +78,13 @@ struct MenuBarView: View {
 
     private var actionList: some View {
         VStack(spacing: 1) {
-            actionRow(icon: "square.grid.2x2", label: "Browse Gallery", id: "gallery") {
+            actionRow(icon: "square.grid.2x2", label: "Gallery", id: "gallery") {
                 NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
             }
-            actionRow(icon: "film.stack", label: "Import Video", id: "video") {
+            actionRow(icon: "film.stack", label: "Drop a video in", id: "video") {
                 importVideo()
             }
-            actionRow(icon: "link", label: "Add Web URL", id: "web") {
+            actionRow(icon: "link", label: "Paste a URL", id: "web") {
                 importWeb()
             }
         }
@@ -211,9 +211,9 @@ struct MenuBarView: View {
 
     private func importWeb() {
         let alert = NSAlert()
-        alert.messageText = "Add Web Wallpaper"
-        alert.informativeText = "Paste any URL. Works with Three.js scenes, CSS animations, videos."
-        alert.addButton(withTitle: "Set as Wallpaper")
+        alert.messageText = "Paste a URL"
+        alert.informativeText = "Three.js, CSS animations, videos, whatever. If it runs in a browser it runs on your desktop."
+        alert.addButton(withTitle: "Use it")
         alert.addButton(withTitle: "Cancel")
 
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))

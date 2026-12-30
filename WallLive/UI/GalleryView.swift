@@ -89,13 +89,13 @@ struct GalleryView: View {
     private var emptyState: some View {
         VStack(spacing: 8) {
             Spacer()
-            Image(systemName: "rectangle.dashed")
+            Image(systemName: "sparkles")
                 .font(.system(size: 32))
                 .foregroundStyle(.quaternary)
-            Text("Nothing here yet")
+            Text("Nothing here")
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(.secondary)
-            Text("Import a video or add a URL from the menu bar")
+            Text("drop a video or paste a URL from the menu bar")
                 .font(.system(size: 11))
                 .foregroundStyle(.tertiary)
             Spacer()

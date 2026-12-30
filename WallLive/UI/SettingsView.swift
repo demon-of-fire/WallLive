@@ -88,7 +88,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Pause on battery")
                                 .font(.system(size: 13))
-                            Text("Stop rendering when unplugged")
+                            Text("Saves your battery life")
                                 .font(.system(size: 11))
                                 .foregroundStyle(.tertiary)
                         }
@@ -103,7 +103,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Pause on fullscreen")
                                 .font(.system(size: 13))
-                            Text("Stop when desktop is covered")
+                            Text("No point rendering what you can't see")
                                 .font(.system(size: 11))
                                 .foregroundStyle(.tertiary)
                         }
@@ -191,7 +191,7 @@ struct SettingsView: View {
                     .foregroundStyle(.tertiary)
             }
 
-            Text("Animated wallpapers for macOS.\nBuilt with Metal, AVFoundation, and WebKit.")
+            Text("Live wallpapers that don't kill your battery.")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

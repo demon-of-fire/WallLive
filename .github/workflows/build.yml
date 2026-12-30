@@ -1,0 +1,68 @@
+name: Build DMG
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate app icon
+        run: swift Scripts/generate-icon.swift
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build release
+        run: |
+          xcodebuild \
+            -project WallLive.xcodeproj \
+            -scheme WallLive \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO
+
+      - name: Package DMG
+        run: |
+          APP="build/Build/Products/Release/WallLive.app"
+
+          if [ ! -d "$APP" ]; then
+            echo "App not found at $APP"
+            find build -name "*.app" -type d
+            exit 1
+          fi
+
+          # create a staging folder for the DMG contents
+          mkdir -p dmg_staging
+          cp -R "$APP" dmg_staging/
+          ln -s /Applications dmg_staging/Applications
+
+          hdiutil create \
+            -volname "WallLive" \
+            -srcfolder dmg_staging \
+            -ov \
+            -format UDZO \
+            WallLive.dmg
+
+          ls -lh WallLive.dmg
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: WallLive-arm64
+          path: WallLive.dmg
+          retention-days: 90
